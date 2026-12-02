@@ -37,8 +37,8 @@ class RoleController extends Controller implements HasMiddleware
 
         if ($param['search']) {
             $query->where(function ($query) use ($param) {
-                $query->where('label', 'like', '%'.$param['search'].'%')
-                    ->orWhere('name', 'like', '%'.$param['search'].'%');
+                $query->whereLike('label', '%'.$param['search'].'%')
+                    ->orWhereLike('name', '%'.$param['search'].'%');
             });
         }
 
@@ -108,7 +108,8 @@ class RoleController extends Controller implements HasMiddleware
 
     public function destroy(Role $role): JsonResponse
     {
-        $role->delete();
+        // Transaksi: bila gagal di PostgreSQL, hanya bagian ini yang dibatalkan.
+        DB::transaction(fn () => $role->delete());
 
         return response()->json(['message' => __('index.deleted', ['resource' => __('index.role')])]);
     }
