@@ -7,10 +7,10 @@ use Illuminate\Database\Seeder;
 class ProjectSeeder extends Seeder
 {
     /**
-     * Kosong di base. Repo turunan mengisi izin, role, dan akun miliknya di sini.
+     * Data Sun Logistic.
      */
     public function run(): void
     {
-        //
+        $this->call(SunProjectSeeder::class);
     }
 }
